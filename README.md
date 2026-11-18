@@ -33,3 +33,10 @@ A naive recursive traversal follows a symbolic link into a directory it has alre
 `findCycle` returns the *first* cycle in directory order, not all of them, and the order depends on how the filesystem returns entries. If a tree contains several independent cycles, only one is reported. The function is meant to answer "can I safely walk this?", not to enumerate every problem. Callers that need a full report should remove the reported link and call again.
 
 Broken symlinks (targets that do not exist) are skipped, not reported. They are not cycles and walking them would just fail later.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
